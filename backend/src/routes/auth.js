@@ -3,6 +3,7 @@ import { prisma } from "../db.js";
 import bcrypt from "bcrypt";
 import { z } from "zod";
 import crypto from "node:crypto";
+import { requireLogin } from "../middleware/requireLogin.js";
 
 // 1. 스키마 정의
 const signupSchema = z.object({
@@ -91,6 +92,15 @@ router.post("/signup", async (req, res) => {
   });
 
   res.status(201).json(user);
+});
+
+router.get("/me", requireLogin, async (req, res) => {
+  const user = await prisma.user.findUnique({
+    where: { id: req.userId },
+    omit: { passwordHash: true },
+  });
+
+  return res.json(user);
 });
 
 export default router;
