@@ -1,9 +1,10 @@
 import express from "express";
 import "dotenv/config";
 import { prisma } from "./db.js";
+import authRouter from "./routes/auth.js";
 
 const app = express();
-app.use(express());
+app.use(express.json());
 
 app.get("/health", (req, res) => {
   res.json({ ok: true });
@@ -13,6 +14,8 @@ app.get("/db-check", async (req, res) => {
   const count = await prisma.user.count();
   res.json({ users: count });
 });
+
+app.use("/auth", authRouter);
 
 app.listen(process.env.PORT, () => {
   console.log(`server on ${process.env.PORT}`);
