@@ -8,6 +8,10 @@ const userIdSchema = z.object({
   userId: z.coerce.number().int().positive(),
 });
 
+const usernameSchema = z.object({
+  username: z.string().trim().min(1),
+});
+
 router.get("/me/following", async (req, res) => {
   const rows = await prisma.follow.findMany({
     where: { followerId: req.userId },
@@ -66,6 +70,26 @@ router.get("/:userId/todos", async (req, res) => {
   });
 
   return res.json(todos);
+});
+
+router.get("/", async (req, res) => {
+  const result = usernameSchema.safeParse(req.query);
+  if (!result.success) {
+    return res.status(400).json({ message: "입력값을 확인해주세요" });
+  }
+
+  const { username } = result.data;
+
+  const user = await prisma.user.findUnique({
+    where: { username },
+    select: { id: true, username: true },
+  });
+
+  if (!user) {
+    return res.status(404).json({ message: "해당하는 사용자가 없습니다." });
+  }
+
+  return res.json(user);
 });
 
 export default router;
