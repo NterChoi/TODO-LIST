@@ -1,7 +1,12 @@
 import { Router } from "express";
 import { prisma } from "../db.js";
+import { z } from "zod";
 
 const router = Router();
+
+const userIdSchema = z.object({
+  userId: z.coerce.number().int().positive(),
+});
 
 router.get("/me/following", async (req, res) => {
   const rows = await prisma.follow.findMany({
@@ -29,6 +34,38 @@ router.get("/me/followers", async (req, res) => {
       return r.follower;
     }),
   );
+});
+
+router.get("/:userId/todos", async (req, res) => {
+  const params = userIdSchema.safeParse(req.params);
+  if (!params.success) {
+    return res.status(400).json({ message: "입력값을 확인해주세요" });
+  }
+
+  const { userId } = params.data;
+
+  const foundFollow = await prisma.follow.findUnique({
+    where: {
+      followerId_followingId: {
+        followerId: req.userId,
+        followingId: userId,
+      },
+    },
+  });
+  if (!foundFollow) {
+    return res
+      .status(403)
+      .json({ message: "팔로우한 유저의 할 일만 조회 가능합니다." });
+  }
+
+  const todos = await prisma.todo.findMany({
+    where: {
+      userId,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
+  return res.json(todos);
 });
 
 export default router;
