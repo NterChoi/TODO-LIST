@@ -88,7 +88,7 @@ export default function TodoList({
       <div className="flex items-center gap-2 text-red-500">
         <p>{error}</p>
         <button
-          className="rounded border border-red-500 px-2 py-1 text-sm"
+          className="rounded border border-red-500 px-3 py-1 text-sm hover:bg-red-500/10"
           onClick={onReload}
         >
           다시 불러오기
@@ -109,7 +109,7 @@ export default function TodoList({
             />
             {editingId === todo.id ? (
               <input
-                className="flex-1 rounded border border-gray-300 px-2 py-1"
+                className="flex-1 rounded border border-gray-500/40 bg-transparent px-3 py-2 outline-none focus:border-blue-500"
                 value={editTitle}
                 autoFocus
                 onChange={(e) => setEditTitle(e.target.value)}
@@ -145,7 +145,7 @@ export default function TodoList({
     );
 
   return (
-    <section className="rounded-lg border border-gray-300 p-4">
+    <section className="rounded-xl border border-gray-500/40 p-5 shadow-sm">
       <div className="mb-3 flex items-baseline justify-between">
         <h2 className="text-lg font-bold">
           {m}월 {d}일
@@ -157,12 +157,12 @@ export default function TodoList({
 
       <form className="mb-2 flex gap-2" onSubmit={handleAdd}>
         <input
-          className="flex-1 rounded border border-gray-300 px-2 py-1"
+          className="flex-1 rounded border border-gray-500/40 bg-transparent px-3 py-2 outline-none focus:border-blue-500"
           placeholder="할 일 추가"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
-        <button className="rounded bg-blue-500 px-3 py-1 text-white">
+        <button className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600">
           추가
         </button>
       </form>

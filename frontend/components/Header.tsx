@@ -22,7 +22,8 @@ export default function Header({ username }: HeaderProps) {
 
   return (
     <header className="flex items-center justify-between">
-      <nav className="flex gap-3">
+      <nav className="flex items-center gap-4">
+        <span className="text-lg font-bold">📅 TODO 달력</span>
         {NAV.map((item) => (
           <Link
             key={item.href}
@@ -36,7 +37,7 @@ export default function Header({ username }: HeaderProps) {
       <div className="flex items-center gap-2">
         <span className="font-semibold">{username}</span>
         <button
-          className="rounded border border-gray-300 px-3 py-1 text-sm"
+          className="rounded border border-gray-500/40 px-3 py-1 text-sm hover:bg-gray-500/20"
           onClick={handleLogout}
         >
           로그아웃

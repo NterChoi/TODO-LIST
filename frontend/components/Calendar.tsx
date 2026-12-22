@@ -42,26 +42,26 @@ export default function Calendar({
   }
 
   return (
-    <section className="rounded-lg border border-gray-300 p-4">
+    <section className="rounded-xl border border-gray-500/40 p-5 shadow-sm">
       <div className="mb-3 flex items-center justify-between">
         <h1 className="text-xl font-bold">
           {y}년 {m}월
         </h1>
         <div className="flex gap-1">
           <button
-            className="rounded border border-gray-300 px-2 py-1"
+            className="rounded border border-gray-500/40 px-3 py-1 hover:bg-gray-500/20"
             onClick={() => onChangeMonth(toMonthString(y, m - 1))}
           >
             ◀
           </button>
           <button
-            className="rounded border border-gray-300 px-2 py-1"
+            className="rounded border border-gray-500/40 px-3 py-1 hover:bg-gray-500/20"
             onClick={onToday}
           >
             오늘
           </button>
           <button
-            className="rounded border border-gray-300 px-2 py-1"
+            className="rounded border border-gray-500/40 px-3 py-1 hover:bg-gray-500/20"
             onClick={() => onChangeMonth(toMonthString(y, m + 1))}
           >
             ▶

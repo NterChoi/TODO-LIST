@@ -94,7 +94,7 @@ export default function FollowPage() {
     if (isFollowing(target.id)) {
       return (
         <button
-          className="rounded border border-gray-300 px-2 py-1 text-sm"
+          className="rounded border border-gray-500/40 px-3 py-1 text-sm hover:bg-gray-500/20"
           onClick={() => handleUnfollow(target)}
         >
           언팔로우
@@ -103,7 +103,7 @@ export default function FollowPage() {
     }
     return (
       <button
-        className="rounded bg-blue-500 px-2 py-1 text-sm text-white"
+        className="rounded bg-blue-500 px-3 py-1 text-sm font-semibold text-white hover:bg-blue-600"
         onClick={() => handleFollow(target)}
       >
         팔로우
@@ -118,7 +118,7 @@ export default function FollowPage() {
       <div className="flex items-center gap-2 text-red-500">
         <p>{error}</p>
         <button
-          className="rounded border border-red-500 px-2 py-1 text-sm"
+          className="rounded border border-red-500 px-3 py-1 text-sm hover:bg-red-500/10"
           onClick={() => setReloadKey((k) => k + 1)}
         >
           다시 불러오기
@@ -171,16 +171,16 @@ export default function FollowPage() {
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
       <Header username={user.username} />
 
-      <section className="rounded-lg border border-gray-300 p-4">
+      <section className="rounded-xl border border-gray-500/40 p-5 shadow-sm">
         <h1 className="mb-3 text-lg font-bold">사용자 찾기</h1>
         <form className="flex gap-2" onSubmit={handleSearch}>
           <input
-            className="flex-1 rounded border border-gray-300 px-2 py-1"
+            className="flex-1 rounded border border-gray-500/40 bg-transparent px-3 py-2 outline-none focus:border-blue-500"
             placeholder="아이디로 찾기"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
           />
-          <button className="rounded bg-blue-500 px-3 py-1 text-white">
+          <button className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600">
             찾기
           </button>
         </form>
@@ -195,7 +195,7 @@ export default function FollowPage() {
         )}
       </section>
 
-      <section className="rounded-lg border border-gray-300 p-4">
+      <section className="rounded-xl border border-gray-500/40 p-5 shadow-sm">
         {actionError && (
           <p className="mb-2 text-sm text-red-500">{actionError}</p>
         )}

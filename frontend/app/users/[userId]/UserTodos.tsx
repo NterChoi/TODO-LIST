@@ -81,7 +81,7 @@ export default function UserTodos() {
       <div className="flex items-center gap-2 text-red-500">
         <p>{error}</p>
         <button
-          className="rounded border border-red-500 px-2 py-1 text-sm"
+          className="rounded border border-red-500 px-3 py-1 text-sm hover:bg-red-500/10"
           onClick={() => setReloadKey((k) => k + 1)}
         >
           다시 불러오기
@@ -126,7 +126,7 @@ export default function UserTodos() {
         onSelectDate={setSelectDate}
       />
 
-      <section className="rounded-lg border border-gray-300 p-4">
+      <section className="rounded-xl border border-gray-500/40 p-5 shadow-sm">
         <div className="mb-3 flex items-baseline justify-between">
           <h2 className="text-lg font-bold">
             {m}월 {d}일
