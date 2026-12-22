@@ -23,10 +23,15 @@ const updateTodoSchema = z
   .object({
     title: z.string().trim().min(1).max(200).optional(),
     isDone: z.boolean().optional(),
+    date: z.iso.date().optional(),
   })
-  .refine((d) => d.title !== undefined || d.isDone !== undefined, {
-    message: "수정할 값을 입력해주세요",
-  });
+  .refine(
+    (d) =>
+      d.title !== undefined || d.isDone !== undefined || d.date !== undefined,
+    {
+      message: "수정할 값을 입력해주세요",
+    },
+  );
 
 const router = Router();
 
@@ -83,9 +88,11 @@ router.patch("/:id", async (req, res) => {
       .json({ message: "다른 사람의 할 일은 수정 할 수 없습니다." });
   }
 
+  const { date, ...rest } = body.data;
   const updatedTodo = await prisma.todo.update({
     where: { id },
-    data: body.data,
+    // 날짜를 바꾸면 "YYYY-MM-DD" → Date로 변환해서 저장
+    data: date ? { ...rest, date: new Date(date) } : rest,
   });
 
   return res.json({ ...updatedTodo, date: toDateString(updatedTodo.date) });

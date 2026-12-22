@@ -1,16 +1,16 @@
 "use client";
 
 import Calendar from "@/components/Calendar";
+import Header from "@/components/Header";
 import TodoList from "@/components/TodoList";
 import { api } from "@/lib/api";
 import { getToday } from "@/lib/date";
-import { Todo, User } from "@/lib/types";
+import { Todo } from "@/lib/types";
+import { useMe } from "@/lib/useMe";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function HomePage() {
-  const [user, setUser] = useState<User | null>(null);
   const [todos, setTodos] = useState<Todo[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -20,28 +20,12 @@ export default function HomePage() {
   // 값이 바뀌면 할 일을 다시 불러옴 ("다시 불러오기" 버튼용)
   const [reloadKey, setReloadKey] = useState(0);
 
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await api("/auth/logout", { method: "POST" });
-    router.replace("/login");
-  };
-
-  useEffect(() => {
-    const checkLogin = async () => {
-      try {
-        const me = await api("/auth/me");
-        setUser(me);
-        // 처음엔 오늘 날짜 선택, 오늘이 있는 달 보기
-        const today = getToday();
-        setMonth(today.slice(0, 7));
-        setSelectDate(today);
-      } catch {
-        router.replace("/login");
-      }
-    };
-    checkLogin();
-  }, [router]);
+  // 로그인 확인되면 오늘 날짜 선택, 오늘이 있는 달 보기
+  const user = useMe(() => {
+    const today = getToday();
+    setMonth(today.slice(0, 7));
+    setSelectDate(today);
+  });
 
   useEffect(() => {
     if (!month) return; // 아직 달이 정해지기 전
@@ -108,15 +92,7 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4">
-      <header className="flex items-center justify-between">
-        <span className="font-semibold">{user.username}</span>
-        <button
-          className="rounded border border-gray-300 px-3 py-1 text-sm"
-          onClick={handleLogout}
-        >
-          로그아웃
-        </button>
-      </header>
+      <Header username={user.username} />
       <Calendar
         month={month}
         onChangeMonth={handleChangeMonth}
