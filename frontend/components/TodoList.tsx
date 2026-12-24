@@ -28,6 +28,7 @@ export default function TodoList({
   const [formError, setFormError] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editTitle, setEditTitle] = useState("");
+  const [isPending, setIsPending] = useState(false);
 
   const [, m, d] = date.split("-").map(Number);
   const doneCount = todos.filter((v) => v.isDone).length;
@@ -48,10 +49,13 @@ export default function TodoList({
       setFormError("할 일을 적어 주세요");
       return;
     }
+
+    setIsPending(true);
     await run(async () => {
       await onAdd(title.trim());
       setTitle("");
     });
+    setIsPending(false);
   };
 
   const startEdit = (todo: Todo) => {
@@ -162,7 +166,10 @@ export default function TodoList({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
-        <button className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600">
+        <button
+          className="rounded bg-blue-500 px-4 py-2 font-semibold text-white hover:bg-blue-600"
+          disabled={isPending}
+        >
           추가
         </button>
       </form>
