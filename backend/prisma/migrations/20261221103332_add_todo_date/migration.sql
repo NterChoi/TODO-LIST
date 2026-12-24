@@ -8,7 +8,7 @@
 ALTER TABLE `Todo` ADD COLUMN `date` DATE NULL;
 
 -- 2. 기존 행은 만든 날짜로 채우기
-UPDATE `TODO` SET `date` = DATE(`createdAt`);
+UPDATE `Todo` SET `date` = DATE(`createdAt`);
 
 -- 3. 다 채웠으니 필수로 바꾸기
-ALTER TABLE `TODO` MODIFY `date` DATE NOT NULL;
+ALTER TABLE `Todo` MODIFY `date` DATE NOT NULL;
